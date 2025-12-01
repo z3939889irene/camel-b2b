@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>加入官方Line@可諮詢專人・新好友還能領取好禮!</title>
+
+<style>
+    body {
+        font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 80px 24px 80px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+    h1 {
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 700;
+        margin: 0 0 20px;
+    }
+    #keyword-line {
+        font-size: 14px;
+        color: #666666;
+        margin-bottom: 30px;
+    }
+    .cta {
+        display: none;
+        background: #06C755;
+        color: #ffffff;
+        padding: 14px 20px;
+        border-radius: 8px;
+        font-size: 16px;
+        text-decoration: none;
+        font-weight: 600;
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+        margin: 25px auto 80px;
+        display: none;
+    }
+    #desktop-block {
+        display: none;
+        margin-top: 30px;
+    }
+    #qr-text {
+        font-size: 15px;
+        font-weight: 500;
+        color: #333333;
+        margin-bottom: 16px;
+    }
+    #qr {
+        width: 260px;
+        height: 260px;
+        margin: 0 auto;
+        display: block;
+    }
+</style>
+
+<script>
+function getKeyword() {
+    const url = new URL(window.location.href);
+    const k = url.searchParams.get("k");
+    return k && k.trim() ? k : "加入官方帳號";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const keyword = getKeyword();
+    const lineId = "@camel-b2b";
+    const lineUrl =
+        "https://line.me/R/oaMessage/" +
+        encodeURIComponent(lineId) +
+        "/?" +
+        encodeURIComponent(keyword);
+
+    // 顯示本次關鍵字
+    var keywordLine = document.getElementById("keyword-line");
+    keywordLine.textContent = "本次關鍵字：" + keyword;
+
+    // 設定手機按鈕連結
+    var cta = document.getElementById("cta");
+    cta.href = lineUrl;
+
+    // 設定桌機 QR 圖片
+    var qrImg = document.getElementById("qr");
+    var qrApi = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=";
+    qrImg.src = qrApi + encodeURIComponent(lineUrl);
+
+    // 判斷裝置
+    var isMobile = /iPhone|Android|Mobile/i.test(navigator.userAgent);
+
+    if (isMobile) {
+        // 手機：只顯示按鈕
+        cta.style.display = "block";
+        document.getElementById("desktop-block").style.display = "none";
+    } else {
+        // 桌機：只顯示 QR
+        cta.style.display = "none";
+        document.getElementById("desktop-block").style.display = "block";
+    }
+});
+</script>
+</head>
+<body>
+<div class="container">
+    <h1>加入官方Line@可諮詢專人・新好友還能領取好禮!</h1>
+    <div id="keyword-line"></div>
+
+    <!-- 手機版按鈕 -->
+    <a id="cta" class="cta">點擊加入官方Line@可諮詢專人・新好友還能領取好禮!</a>
+
+    <!-- 桌機版 QR 區塊 -->
+    <div id="desktop-block">
+        <div id="qr-text">請使用手機 LINE 掃描下方 QR 加入官方Line@並自動帶入本次關鍵字</div>
+        <img id="qr" src="" alt="LINE QR Code" />
+    </div>
+</div>
+</body>
+</html>
